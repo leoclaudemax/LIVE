@@ -2,7 +2,8 @@
   "name": "LifeOS",
   "short_name": "LifeOS",
   "description": "Your personal life operating system - finance, habits, goals, journal and more",
-  "start_url": "/",
+  "start_url": "/LIVE/",
+  "scope": "/LIVE/"
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#6366f1",
