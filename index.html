@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#6366f1">
+  <title>LifeOS</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>OS</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='40' fill='%236366f1'/><text x='90' y='120' font-size='90' text-anchor='middle' fill='white' font-family='system-ui' font-weight='bold'>OS</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header id="header">
+      <button id="headerLeft" class="header-btn" aria-label="Left action">&#8249;</button>
+      <h1 id="headerTitle">LifeOS</h1>
+      <button id="headerRight" class="header-btn" aria-label="Right action">&#8250;</button>
+    </header>
+    <main id="content"></main>
+    <nav id="bottomNav">
+      <button class="nav-btn active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-page="daily">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span>Daily</span>
+      </button>
+      <button class="nav-btn add-btn" id="quickAddBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Add</span>
+      </button>
+      <button class="nav-btn" data-page="finance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        <span>Finance</span>
+      </button>
+      <button class="nav-btn" id="moreBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+  <!-- More Menu -->
+  <div id="moreMenu" class="more-overlay hidden">
+    <div class="more-backdrop" onclick="closeMoreMenu()"></div>
+    <div class="more-sheet">
+      <div class="modal-handle"></div>
+      <div class="more-grid">
+        <button class="more-item" onclick="navigateTo('goals');closeMoreMenu()"><span class="more-icon" style="background:#fef2f2">🎯</span><span>Goals</span></button>
+        <button class="more-item" onclick="navigateTo('notes');closeMoreMenu()"><span class="more-icon" style="background:#eef2ff">📝</span><span>Notes</span></button>
+        <button class="more-item" onclick="navigateTo('journal');closeMoreMenu()"><span class="more-icon" style="background:#f0fdf4">📖</span><span>Journal</span></button>
+        <button class="more-item" onclick="navigateTo('review');closeMoreMenu()"><span class="more-icon" style="background:#fdf4ff">📋</span><span>Review</span></button>
+        <button class="more-item" onclick="navigateTo('settings');closeMoreMenu()"><span class="more-icon" style="background:#f1f5f9">⚙️</span><span>Settings</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- Quick Add Modal -->
+  <div id="quickAddModal" class="modal-overlay hidden" onclick="if(event.target===this)closeQuickAdd()">
+    <div class="modal-content">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Quick Add</div>
+      <div class="more-grid">
+        <button class="more-item" onclick="closeQuickAdd();navigateTo('finance');state.financeView='add';render()"><span class="more-icon" style="background:#fef2f2">💰</span><span>Expense</span></button>
+        <button class="more-item" onclick="closeQuickAdd();quickAddTask()"><span class="more-icon" style="background:#eef2ff">✅</span><span>Task</span></button>
+        <button class="more-item" onclick="closeQuickAdd();quickAddNote()"><span class="more-icon" style="background:#f0fdf4">📝</span><span>Note</span></button>
+        <button class="more-item" onclick="closeQuickAdd();quickAddJournal()"><span class="more-icon" style="background:#fdf4ff">📖</span><span>Journal</span></button>
+      </div>
+    </div>
+  </div>
+  <!-- General Modal -->
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+  <script src="app.js"></script>
+  <script src="modules.js"></script>
+</body>
+</html>
